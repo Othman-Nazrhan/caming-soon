@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Web Engineer - Creation de sites web et applications modernes. Site bientot disponible."
+  />
+  <title>Web Engineer | Coming Soon</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="container" aria-labelledby="page-title">
+      <div class="content">
+        <div class="brand" aria-label="Web Engineer - Solutions digitales modernes">
+          <div class="brand-mark" aria-hidden="true">WE</div>
+          <div class="brand-text">
+            <strong>WEB ENGINEER</strong>
+            <span>Solutions digitales modernes</span>
+          </div>
+        </div>
+
+        <p class="badge">Nouveau site bientot disponible</p>
+
+        <h1 id="page-title">Notre site arrive <span>tres bientot.</span></h1>
+
+        <p class="description">
+          Web Engineer prepare une nouvelle experience digitale moderne pour presenter nos services
+          de creation de sites web, applications, interfaces responsives et solutions performantes.
+        </p>
+
+        <button
+          type="button"
+          class="button button-primary"
+          data-dialog-open
+          aria-haspopup="dialog"
+        >
+          Nous contacter
+        </button>
+      </div>
+
+      <aside class="panel" aria-label="Apercu des services">
+        <div class="mockup">
+          <div class="mockup-top" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+
+          <div class="mockup-body">
+            <h2 class="mockup-title">Design moderne.<br><span>Performance reelle.</span></h2>
+            <p class="mockup-copy">
+              Sites web, applications et solutions digitales penses pour developper votre presence
+              en ligne.
+            </p>
+
+            <button
+              type="button"
+              class="button button-primary"
+              data-dialog-open
+              aria-haspopup="dialog"
+            >
+              Demarrer un projet
+            </button>
+
+            <div class="features" aria-label="Services">
+              <div class="feature">Design moderne</div>
+              <div class="feature">100% responsive</div>
+              <div class="feature">SEO optimise</div>
+              <div class="feature">Performance rapide</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="contactDialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Fermer" type="submit">&times;</button>
+      </form>
+
+      <h3 class="dialog-title" id="dialog-title">Parlons de votre projet</h3>
+      <p class="dialog-copy">
+        Envoyez-nous un message avec votre besoin : site vitrine, landing page, application web,
+        refonte ou maintenance.
+      </p>
+
+      <form
+        class="contact-form"
+        id="contactForm"
+        action="https://formsubmit.co/webengineer.on@gmail.com"
+        method="POST"
+      >
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_subject" value="Nouvelle demande depuis Web Engineer" />
+        <input type="hidden" name="_template" value="table" />
+
+        <input type="text" name="name" placeholder="Votre nom" autocomplete="name" required />
+        <input type="email" name="email" placeholder="Votre email" autocomplete="email" required />
+        <input
+          type="text"
+          name="service"
+          placeholder="Type de projet (site web, app, landing...)"
+          required
+        />
+        <textarea name="message" placeholder="Decrivez votre projet..." required></textarea>
+
+        <p class="form-status" data-form-status aria-live="polite"></p>
+
+        <button type="submit" class="button button-primary">Envoyer la demande</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
