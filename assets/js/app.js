@@ -1,83 +1,116 @@
 (() => {
-  const dialog = document.querySelector("#contactDialog");
-  const contactForm = document.querySelector("#contactForm");
-  const closeButton = dialog?.querySelector(".dialog-close");
-  let lastFocusedElement = null;
+  const selectors = {
+    dialog: "#contactDialog",
+    form: "#contactForm",
+    closeButton: ".dialog-close",
+    dialogOpen: "[data-dialog-open]",
+    formStatus: "[data-form-status]",
+  };
 
-  function redirectToThanksPage() {
-    window.location.href = new URL("merci.html", window.location.href).href;
-  }
+  const messages = {
+    sending: "Envoi en cours...",
+    error: "Erreur pendant l'envoi. Veuillez reessayer dans quelques instants.",
+  };
 
-  contactForm?.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  const getThanksUrl = (form) => {
+    const page = form.dataset.thanksPage || "./merci.html";
+    return new URL(page, window.location.href).href;
+  };
 
-    const submitButton = contactForm.querySelector("button[type='submit']");
-    const status = contactForm.querySelector("[data-form-status]");
-    const formData = new FormData(contactForm);
+  function setFormState(form, isSending) {
+    const submitButton = form.querySelector("button[type='submit']");
+    const status = form.querySelector(selectors.formStatus);
 
+    submitButton?.toggleAttribute("disabled", isSending);
     status?.classList.remove("is-error");
-    if (status) status.textContent = "Envoi en cours...";
-    submitButton?.setAttribute("disabled", "");
 
-    try {
-      const response = await fetch(contactForm.action, {
-        method: "POST",
-        body: formData,
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error("FormSubmit a refuse la demande.");
-      }
-
-      contactForm.reset();
-      redirectToThanksPage();
-    } catch (error) {
-      status?.classList.add("is-error");
-      if (status) {
-        status.textContent = "Erreur pendant l'envoi. Veuillez reessayer dans quelques instants.";
-      }
-      submitButton?.removeAttribute("disabled");
+    if (status) {
+      status.textContent = isSending ? messages.sending : "";
     }
-  });
-
-  if (!dialog) return;
-
-  function openDialog(fromEl) {
-    lastFocusedElement = fromEl ?? document.activeElement;
-
-    if (!dialog.open) {
-      dialog.showModal();
-    }
-
-    closeButton?.focus?.();
   }
 
-  function closeDialog() {
-    if (dialog.open) dialog.close();
-    lastFocusedElement?.focus?.();
+  function showFormError(form) {
+    const status = form.querySelector(selectors.formStatus);
+
+    status?.classList.add("is-error");
+    if (status) {
+      status.textContent = messages.error;
+    }
   }
 
-  document.addEventListener("click", (event) => {
-    const opener = event.target.closest("[data-dialog-open]");
-    if (!opener) return;
+  function initContactForm() {
+    const form = document.querySelector(selectors.form);
 
-    event.preventDefault();
-    openDialog(opener);
-  });
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setFormState(form, true);
 
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) closeDialog();
-  });
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json",
+          },
+        });
 
-  dialog.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeDialog();
-  });
+        if (!response.ok) {
+          throw new Error("FormSubmit request failed.");
+        }
 
-  dialog.addEventListener("close", () => {
-    lastFocusedElement?.focus?.();
-  });
+        form.reset();
+        window.location.href = getThanksUrl(form);
+      } catch (error) {
+        setFormState(form, false);
+        showFormError(form);
+      }
+    });
+  }
+
+  function initDialog() {
+    const dialog = document.querySelector(selectors.dialog);
+    if (!dialog) return;
+
+    const closeButton = dialog.querySelector(selectors.closeButton);
+    let lastFocusedElement = null;
+
+    function openDialog(fromEl) {
+      lastFocusedElement = fromEl ?? document.activeElement;
+
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+
+      closeButton?.focus?.();
+    }
+
+    function closeDialog() {
+      if (dialog.open) dialog.close();
+      lastFocusedElement?.focus?.();
+    }
+
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest(selectors.dialogOpen);
+      if (!opener) return;
+
+      event.preventDefault();
+      openDialog(opener);
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeDialog();
+    });
+
+    dialog.addEventListener("close", () => {
+      lastFocusedElement?.focus?.();
+    });
+  }
+
+  initContactForm();
+  initDialog();
 })();

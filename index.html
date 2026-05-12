@@ -9,6 +9,7 @@
   />
   <title>Web Engineer | Coming Soon</title>
   <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script src="./assets/js/app.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -94,6 +95,7 @@
         id="contactForm"
         action="https://formsubmit.co/webengineer.on@gmail.com"
         method="POST"
+        data-thanks-page="./merci.html"
       >
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_subject" value="Nouvelle demande depuis Web Engineer" />
@@ -109,13 +111,11 @@
         />
         <textarea name="message" placeholder="Decrivez votre projet..." required></textarea>
 
-        <p class="form-status" data-form-status aria-live="polite"></p>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 
         <button type="submit" class="button button-primary">Envoyer la demande</button>
       </form>
     </div>
   </dialog>
-
-  <script src="./assets/js/app.js"></script>
 </body>
 </html>
